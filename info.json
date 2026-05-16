@@ -1,0 +1,7 @@
+{
+    "participants": ["Leonardo Lopes"],
+    "social": ["https://github.com/devleonardolopes"],
+    "source-code-repo": "https://github.com/devleonardolopes/rdb2026-bun",
+    "stack": ["bun", "typescript", "nginx"],
+    "open_to_work": true
+}

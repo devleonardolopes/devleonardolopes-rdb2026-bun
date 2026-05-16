@@ -1,0 +1,11 @@
+node_modules
+scripts
+resources/references.json.gz
+resources/references.bin
+resources/index.bin
+resources/mcc_risk.json
+resources/normalization.json
+.gitignore
+.dockerignore
+README.md
+CLAUDE.md
