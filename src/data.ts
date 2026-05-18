@@ -15,7 +15,6 @@ export async function loadDataStore(): Promise<DataStore> {
 
   const sizes = new Uint32Array(buf, offset, K); offset += K * 4;
 
-  // Cumulative sums for cluster start positions
   const cumsum = new Uint32Array(K + 1);
   let total = 0;
   for (let k = 0; k < K; k++) {
@@ -24,13 +23,10 @@ export async function loadDataStore(): Promise<DataStore> {
   }
   cumsum[K] = total;
 
-  // Vectors block: count*DIMS Int16 values, 2-byte aligned (offset is always even here)
   const vecBlockOffset = offset;
   offset += total * DIMS * 2;
-  // Labels block: count Uint8 values
   const lblBlockOffset = offset;
 
-  // Create per-cluster typed array views (zero-copy, aligned)
   const clusterVectors: Int16Array[] = new Array(K);
   const clusterLabels: Uint8Array[] = new Array(K);
   for (let k = 0; k < K; k++) {

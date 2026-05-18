@@ -4,11 +4,9 @@ import { M } from './metrics';
 const DIMS = 14;
 const K_RESULT = 5;
 
-// Reusable buffers — allocated once, never GC'd
 const _topDists = new Float64Array(32); // max C
 const _topIds   = new Int32Array(32);
 
-// Find the C nearest centroids — single-pass, no heap allocation
 function nearestCentroidIds(q: Int16Array, centroids: Float32Array, K: number, C: number): Int32Array {
   const q0=q[0]!,q1=q[1]!,q2=q[2]!,q3=q[3]!,q4=q[4]!,q5=q[5]!,q6=q[6]!;
   const q7=q[7]!,q8=q[8]!,q9=q[9]!,q10=q[10]!,q11=q[11]!,q12=q[12]!,q13=q[13]!;
